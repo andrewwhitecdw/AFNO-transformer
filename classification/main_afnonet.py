@@ -1,6 +1,5 @@
 import argparse
 import datetime
-from re import I
 import numpy as np
 import time
 import torch
