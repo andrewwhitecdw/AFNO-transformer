@@ -21,8 +21,9 @@ from einops import rearrange, repeat
 from einops.layers.torch import Rearrange
 
 # Bring your packages onto the path
+import os
 import sys
-sys.path.append('/home/dcg-adlr-mmardani-source.cosmos1164/afno-transformer')
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 #from afno.afno1d import AFNO1D
 from afno.afno2d import AFNO2D
 from afno.bfno2d import BFNO2D
