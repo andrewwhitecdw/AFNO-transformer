@@ -342,11 +342,8 @@ def resize_pos_embed(posemb, posemb_new):
     # https://github.com/google-research/vision_transformer/blob/00883dd691c63a6830751563748663526e811cee/vit_jax/checkpoint.py#L224
     _logger.info('Resized position embedding: %s to %s', posemb.shape, posemb_new.shape)
     ntok_new = posemb_new.shape[1]
-    if True:
-        posemb_tok, posemb_grid = posemb[:, :1], posemb[0, 1:]
-        ntok_new -= 1
-    else:
-        posemb_tok, posemb_grid = posemb[:, :0], posemb[0]
+    posemb_tok, posemb_grid = posemb[:, :1], posemb[0, 1:]
+    ntok_new -= 1
     gs_old = int(math.sqrt(len(posemb_grid)))
     gs_new = int(math.sqrt(ntok_new))
     _logger.info('Position embedding grid-size from %s to %s', gs_old, gs_new)
