@@ -194,6 +194,11 @@ def get_args_parser():
     return parser
 
 
+def count_parameters(model):
+    """Return the number of trainable parameters in a model."""
+    return sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+
 def main(args):
     from afnonet import AFNONet
 
@@ -288,9 +293,6 @@ def main(args):
         patch_size=4, embed_dim=args.hidden_size, depth=args.num_layers, mlp_ratio=4,
         norm_layer=partial(nn.LayerNorm, eps=1e-6)
     )
-
-    def count_parameters(model):
-        return sum(p.numel() for p in model.parameters() if p.requires_grad) 
 
     print("Number of Parameters:", count_parameters(model))
 
