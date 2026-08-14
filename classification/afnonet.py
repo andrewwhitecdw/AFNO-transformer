@@ -100,7 +100,7 @@ class AdaptiveFourierNeuralOperator(nn.Module):
         else:
             a, b = spatial_size
 
-        if self.bias:
+        if self.bias is not None:
             bias = self.bias(x.permute(0, 2, 1)).permute(0, 2, 1)
         else:
             bias = torch.zeros(x.shape, device=x.device)
